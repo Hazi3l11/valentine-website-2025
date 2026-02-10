@@ -1,5 +1,7 @@
 // Initialize configuration
 const config = window.VALENTINE_CONFIG;
+const UNLOCK_TIME = 52; // segundos exactos de la canción
+
 
 // Validate configuration
 function validateConfig() {
@@ -8,7 +10,7 @@ function validateConfig() {
     // Check required fields
     if (!config.valentineName) {
         warnings.push("Valentine's name is not set! Using default.");
-        config.valentineName = "My Love";
+        config.valentineName = "Mi vida";
     }
 
     // Validate colors
@@ -59,7 +61,7 @@ window.addEventListener('DOMContentLoaded', () => {
     validateConfig();
 
     // Set texts from config
-    document.getElementById('valentineTitle').textContent = `${config.valentineName}, my love...`;
+    document.getElementById('valentineTitle').textContent = `${config.valentineName}, mi vida`;
     
     // Set first question texts
     document.getElementById('question1Text').textContent = config.questions.first.text;
@@ -76,6 +78,12 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('question3Text').textContent = config.questions.third.text;
     document.getElementById('yesBtn3').textContent = config.questions.third.yesBtn;
     document.getElementById('noBtn3').textContent = config.questions.third.noBtn;
+    const yesBtn = document.getElementById("yesBtn3");
+    const bgMusic = document.getElementById("bgMusic");
+
+yesBtn.disabled = true;
+yesBtn.classList.add("disabled-btn");
+
 
     // Create initial floating elements
     createFloatingElements();
@@ -118,6 +126,10 @@ function setRandomPosition(element) {
 function showNextQuestion(questionNumber) {
     document.querySelectorAll('.question-section').forEach(q => q.classList.add('hidden'));
     document.getElementById(`question${questionNumber}`).classList.remove('hidden');
+    if (questionNumber === 3) {
+    syncButtonWithMusic();
+}
+
 }
 
 // Function to move the "No" button when clicked
@@ -155,7 +167,7 @@ loveMeter.addEventListener('input', () => {
         if (value >= 5000) {
             extraLove.classList.add('super-love');
             extraLove.textContent = config.loveMessages.extreme;
-        } else if (value > 1000) {
+        } else if (value > 3000) {
             extraLove.classList.remove('super-love');
             extraLove.textContent = config.loveMessages.high;
         } else {
@@ -239,4 +251,26 @@ function setupMusicPlayer() {
             musicToggle.textContent = config.music.startText;
         }
     });
-} 
+}
+function syncButtonWithMusic() {
+    const yesBtn = document.getElementById("yesBtn3");
+    const bgMusic = document.getElementById("bgMusic"); // 👈 FIX
+
+    if (!bgMusic) return;
+
+    const interval = setInterval(() => {
+        const currentTime = Math.floor(bgMusic.currentTime);
+        const remaining = UNLOCK_TIME - currentTime;
+
+        if (remaining > 0) {
+            yesBtn.textContent = `Sipiridipisito (${remaining}s)`;
+        } else {
+            yesBtn.textContent = "Sipiridipisito 💜";
+            yesBtn.disabled = false;
+            yesBtn.classList.remove("disabled-btn");
+            clearInterval(interval);
+        }
+    }, 500);
+}
+
+

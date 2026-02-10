@@ -22,15 +22,15 @@ const CONFIG = {
     // Customize each question and its possible responses
     questions: {
         first: {
-            text: "¿Pero si te gusto o ne?",                                    // First interaction
+            text: "Para empezar...¿Si te sigo gustando aun?",                                    // First interaction
             yesBtn: "Obvi",                                             // Text for "Yes" button
             noBtn: "Mmmmm depende",                                               // Text for "No" button
-            secretAnswer: "Tu no me gustas, tu me encantas!! ❤️"           // Secret hover message
+            secretAnswer: "Tu no me gustas, tu me encantas!!"           // Secret hover message
         },
         second: {
             text: "A ver pues... ¿Cuanto me amas?",                          // For the love meter
             startText: "Pica aqui para ver cuanto me amas",                                   // Text before the percentage
-            nextBtn: "Dale pa que sigamo ❤️"                                         // Text for the next button
+            nextBtn: "Dale pa que sigamo 👍"                                         // Text for the next button
         },
         third: {
             text: "¿Estarias dispuesta a ser mi San Valentin este año 2026?🌹", // The big question!
@@ -43,15 +43,15 @@ const CONFIG = {
     // They show up depending on how far they slide the meter
     loveMessages: {
         extreme: "Waos, si es bastante, bravoooo 👏🏼👏🏼",  // Shows when they go past 5000%
-        high: "Tu siguele, tu siguele💝",              // Shows when they go past 1000%
+        high: "Vamoooooooooooooooooos",              // Shows when they go past 1000%
         normal: "Apocoooooooo 🗿"                           // Shows when they go past 100%
     },
 
     // Messages that appear after they say "Yes!"
     celebration: {
-        title: "Conste pues, ya quedo, ya firmaste, espero que no te arrepientas",
+        title: "Conste pues, ya quedo, ya firmaste, espero que no te arrepientas. La vamo a pasar bonito ya veras y pues si no lloramos pero aja, que bueno que dijiste que sipi ",
         message: "Mwah",
-        emojis: "🎁💖🤗💝💋❤️💕"  // These will bounce around
+        emojis: "💜"  // These will bounce around
     },
 
     // Color scheme for the website
